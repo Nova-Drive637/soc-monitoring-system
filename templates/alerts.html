@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alerts — SOC Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="soc-body">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div><strong>SOC</strong><span>Security Operations Center</span></div>
+    </div>
+    <nav>
+      <a href="{{ url_for('views.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('views.alerts_page') }}" class="active">Alerts</a>
+      <a href="{{ url_for('views.logs_page') }}">Logs</a>
+      <a href="{{ url_for('views.threat_intel_page') }}">Threat Intelligence</a>
+      <a href="{{ url_for('views.reports_page') }}">Reports</a>
+      <a href="{{ url_for('views.settings_page') }}">Settings</a>
+      <a href="{{ url_for('views.logout') }}">Logout</a>
+    </nav>
+    <div class="sys-online"><span class="dot"></span> System Online</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title">
+        <h1>Security Alerts</h1>
+        <p>All generated alerts from the detection engine</p>
+      </div>
+      <div class="top-right">
+        <div class="user">{{ username }}<small>SOC Analyst</small></div>
+      </div>
+    </header>
+
+    <section class="filter-row">
+      <a href="{{ url_for('views.alerts_page') }}" class="filter-btn {% if not selected_severity %}active{% endif %}">All</a>
+      <a href="{{ url_for('views.alerts_page', severity='critical') }}" class="filter-btn crit {% if selected_severity == 'critical' %}active{% endif %}">Critical ({{ count_map.get('critical', 0) }})</a>
+      <a href="{{ url_for('views.alerts_page', severity='high') }}" class="filter-btn high {% if selected_severity == 'high' %}active{% endif %}">High ({{ count_map.get('high', 0) }})</a>
+      <a href="{{ url_for('views.alerts_page', severity='medium') }}" class="filter-btn med {% if selected_severity == 'medium' %}active{% endif %}">Medium ({{ count_map.get('medium', 0) }})</a>
+      <a href="{{ url_for('views.alerts_page', severity='low') }}" class="filter-btn low {% if selected_severity == 'low' %}active{% endif %}">Low ({{ count_map.get('low', 0) }})</a>
+    </section>
+
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr><th>Time</th><th>Severity</th><th>Rule</th><th>Source IP</th><th>User</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for a in alerts %}
+          <tr>
+            <td>{{ a.alert_time }}</td>
+            <td><span class="sev-{{ a.severity }}">{{ a.severity|upper }}</span></td>
+            <td>{{ a.rule_name }}</td>
+            <td>{{ a.source_ip }}</td>
+            <td>{{ a.username }}</td>
+            <td>{{ a.status }}</td>
+            <td><a class="btn-sm" href="{{ url_for('views.incident', alert_id=a.id) }}">Investigate →</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" style="text-align:center;color:#7a8bb0;">No alerts found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

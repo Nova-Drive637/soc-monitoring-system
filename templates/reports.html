@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reports — SOC Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="soc-body">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div><strong>SOC</strong><span>Security Operations Center</span></div>
+    </div>
+    <nav>
+      <a href="{{ url_for('views.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('views.alerts_page') }}">Alerts</a>
+      <a href="{{ url_for('views.logs_page') }}">Logs</a>
+      <a href="{{ url_for('views.threat_intel_page') }}">Threat Intelligence</a>
+      <a href="{{ url_for('views.reports_page') }}" class="active">Reports</a>
+      <a href="{{ url_for('views.settings_page') }}">Settings</a>
+      <a href="{{ url_for('views.logout') }}">Logout</a>
+    </nav>
+    <div class="sys-online"><span class="dot"></span> System Online</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title">
+        <h1>Security Reports</h1>
+        <p>Summary statistics and CSV exports</p>
+      </div>
+      <div class="top-right">
+        <div class="user">{{ username }}<small>SOC Analyst</small></div>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi blue"><h3>Total Logs</h3><p>{{ total_logs }}</p></div>
+      <div class="kpi red"><h3>Total Alerts</h3><p>{{ total_alerts }}</p></div>
+      <div class="kpi orange"><h3>Blocked IPs</h3><p>{{ blocked }}</p></div>
+    </section>
+
+    <section class="middle" style="grid-template-columns: 1fr 1fr;">
+      <div class="panel">
+        <h3>Alerts by Severity</h3>
+        <table class="data-table">
+          <thead><tr><th>Severity</th><th>Count</th></tr></thead>
+          <tbody>
+            {% for s in by_severity %}
+            <tr><td><span class="sev-{{ s.severity }}">{{ s.severity|upper }}</span></td><td>{{ s.c }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>Events by Type</h3>
+        <table class="data-table">
+          <thead><tr><th>Event Type</th><th>Count</th></tr></thead>
+          <tbody>
+            {% for t in by_type %}
+            <tr><td>{{ t.event_type }}</td><td>{{ t.c }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="panel" style="margin-top:16px;">
+      <h3>Export Data</h3>
+      <div style="display:flex;gap:12px;margin-top:10px;">
+        <a class="btn-primary" href="{{ url_for('views.export_csv', kind='alerts') }}">⬇ Export Alerts CSV</a>
+        <a class="btn-primary" href="{{ url_for('views.export_csv', kind='logs') }}">⬇ Export Logs CSV</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

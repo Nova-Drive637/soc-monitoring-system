@@ -16,12 +16,12 @@
       <div><strong>SOC</strong><span>Security Operations Center</span></div>
     </div>
     <nav>
-      <a class="active">Dashboard</a>
-      <a>Alerts <span class="badge" id="alert-badge">0</span></a>
-      <a>Logs</a>
-      <a>Threat Intelligence</a>
-      <a>Reports</a>
-      <a>Settings</a>
+      <a href="{{ url_for('views.dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="{{ url_for('views.alerts_page') }}" class="{% if active_page == 'alerts' %}active{% endif %}">Alerts <span class="badge" id="alert-badge">0</span></a>
+      <a href="{{ url_for('views.logs_page') }}" class="{% if active_page == 'logs' %}active{% endif %}">Logs</a>
+      <a href="{{ url_for('views.threat_intel_page') }}" class="{% if active_page == 'threat' %}active{% endif %}">Threat Intelligence</a>
+      <a href="{{ url_for('views.reports_page') }}" class="{% if active_page == 'reports' %}active{% endif %}">Reports</a>
+      <a href="{{ url_for('views.settings_page') }}" class="{% if active_page == 'settings' %}active{% endif %}">Settings</a>
       <a href="{{ url_for('views.logout') }}">Logout</a>
     </nav>
     <div class="sys-online">
@@ -60,7 +60,7 @@
         <canvas id="weekly"></canvas>
       </div>
       <div class="panel alerts-panel">
-        <h3>Recent Alerts <a href="#">View All →</a></h3>
+        <h3>Recent Alerts <a href="{{ url_for('views.alerts_page') }}">View All →</a></h3>
         <ul id="recent-alerts"></ul>
       </div>
     </section>

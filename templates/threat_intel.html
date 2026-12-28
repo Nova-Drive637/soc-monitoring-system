@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Threat Intelligence — SOC Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="soc-body">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div><strong>SOC</strong><span>Security Operations Center</span></div>
+    </div>
+    <nav>
+      <a href="{{ url_for('views.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('views.alerts_page') }}">Alerts</a>
+      <a href="{{ url_for('views.logs_page') }}">Logs</a>
+      <a href="{{ url_for('views.threat_intel_page') }}" class="active">Threat Intelligence</a>
+      <a href="{{ url_for('views.reports_page') }}">Reports</a>
+      <a href="{{ url_for('views.settings_page') }}">Settings</a>
+      <a href="{{ url_for('views.logout') }}">Logout</a>
+    </nav>
+    <div class="sys-online"><span class="dot"></span> System Online</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title">
+        <h1>Threat Intelligence</h1>
+        <p>IP reputation, attack counts, and blocked attackers</p>
+      </div>
+      <div class="top-right">
+        <div class="user">{{ username }}<small>SOC Analyst</small></div>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi blue"><h3>Total Tracked IPs</h3><p>{{ total_ips }}</p></div>
+      <div class="kpi red"><h3>Blocked IPs</h3><p>{{ blocked_count }}</p></div>
+    </section>
+
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr><th>IP Address</th><th>Country</th><th>Attempts</th><th>Status</th><th>Last Seen</th></tr>
+        </thead>
+        <tbody>
+          {% for ip in ips %}
+          <tr>
+            <td><strong>{{ ip.ip }}</strong></td>
+            <td>{{ ip.country }}</td>
+            <td>{{ ip.attempts }}</td>
+            <td>
+              {% if ip.blocked %}
+                <span class="sev-critical">BLOCKED</span>
+              {% else %}
+                <span class="sev-low">Allowed</span>
+              {% endif %}
+            </td>
+            <td>{{ ip.last_seen }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" style="text-align:center;color:#7a8bb0;">No IPs tracked yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

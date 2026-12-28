@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings — SOC Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="soc-body">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div><strong>SOC</strong><span>Security Operations Center</span></div>
+    </div>
+    <nav>
+      <a href="{{ url_for('views.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('views.alerts_page') }}">Alerts</a>
+      <a href="{{ url_for('views.logs_page') }}">Logs</a>
+      <a href="{{ url_for('views.threat_intel_page') }}">Threat Intelligence</a>
+      <a href="{{ url_for('views.reports_page') }}">Reports</a>
+      <a href="{{ url_for('views.settings_page') }}" class="active">Settings</a>
+      <a href="{{ url_for('views.logout') }}">Logout</a>
+    </nav>
+    <div class="sys-online"><span class="dot"></span> System Online</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title">
+        <h1>Settings &amp; System Info</h1>
+        <p>Account and SOC configuration</p>
+      </div>
+      <div class="top-right">
+        <div class="user">{{ username }}<small>SOC Analyst</small></div>
+      </div>
+    </header>
+
+    <section class="middle" style="grid-template-columns: 1fr 1fr;">
+      <div class="panel">
+        <h3>User Profile</h3>
+        <p style="margin-top:10px;"><strong>Username:</strong> {{ username }}</p>
+        <p style="margin-top:6px;"><strong>Role:</strong> {{ role }}</p>
+        <p style="margin-top:6px;"><strong>Session:</strong> Active</p>
+      </div>
+
+      <div class="panel">
+        <h3>System Info</h3>
+        <p style="margin-top:10px;"><strong>Application:</strong> SOC Monitoring &amp; Threat Detection System</p>
+        <p style="margin-top:6px;"><strong>Backend:</strong> Flask (Python)</p>
+        <p style="margin-top:6px;"><strong>Database:</strong> MySQL / MariaDB</p>
+        <p style="margin-top:6px;"><strong>Version:</strong> 1.0 — Project 4</p>
+      </div>
+    </section>
+
+    <div class="panel" style="margin-top:16px;">
+      <h3>Detection Thresholds</h3>
+      <p style="margin-top:10px;">Failed Login Threshold: <strong>3 attempts</strong></p>
+      <p style="margin-top:6px;">Failed Login Window: <strong>60 minutes</strong></p>
+      <p style="margin-top:6px;">Brute-force IPs are automatically blocked.</p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

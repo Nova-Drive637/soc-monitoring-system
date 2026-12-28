@@ -70,7 +70,6 @@ body.soc-body {
 .panel h3 { font-size: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; }
 .panel h3 a { font-size: 11px; color: #4da3ff; text-decoration: none; }
 
-/* Map container */
 .map {
   height: 300px;
   width: 100%;
@@ -147,3 +146,59 @@ th { color: #7a8bb0; font-weight: 500; }
   70% { box-shadow: 0 0 0 12px rgba(255, 59, 92, 0); }
   100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0); }
 }
+
+/* New pages: filter row, tables, buttons */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+.filter-btn {
+  background: #0d1730;
+  border: 1px solid #1a2a4d;
+  color: #9fb0d0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: #132a55;
+  color: #fff;
+  border-color: #4da3ff;
+}
+.filter-btn.crit.active { border-color: #ff3b5c; color: #ff3b5c; }
+.filter-btn.high.active { border-color: #ff8a3d; color: #ff8a3d; }
+.filter-btn.med.active { border-color: #ffd166; color: #ffd166; }
+.filter-btn.low.active { border-color: #22c55e; color: #22c55e; }
+
+.search-input, .select-input {
+  background: #0f1c3a;
+  border: 1px solid #1a2a4d;
+  border-radius: 8px;
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 13px;
+  min-width: 200px;
+}
+.btn-sm {
+  color: #4da3ff;
+  text-decoration: none;
+  font-size: 12px;
+}
+.btn-sm:hover { text-decoration: underline; }
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+.btn-primary:hover { background: #1e4fd1; }
+.data-table th, .data-table td { padding: 9px 8px; }
