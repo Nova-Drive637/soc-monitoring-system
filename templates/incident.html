@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Incident Investigation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="soc-body">
+  <div class="incident-wrap">
+    <a href="{{ url_for('views.dashboard') }}">← Back to Dashboard</a>
+    {% if alert %}
+      <h1>{{ alert.rule_name }}</h1>
+      <p><strong>Severity:</strong> {{ alert.severity }}</p>
+      <p><strong>Source IP:</strong> {{ alert.source_ip }}</p>
+      <p><strong>User:</strong> {{ alert.username }}</p>
+      <p><strong>Description:</strong> {{ alert.description }}</p>
+      <p><strong>Time:</strong> {{ alert.alert_time }}</p>
+      <p><strong>Status:</strong> {{ alert.status }}</p>
+      <h3>Raw Log</h3>
+      <pre>{{ alert.raw_log or alert.message }}</pre>
+    {% else %}
+      <p>Alert not found.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

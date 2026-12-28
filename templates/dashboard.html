@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SOC Monitoring &amp; Threat Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="soc-body">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      <div><strong>SOC</strong><span>Security Operations Center</span></div>
+    </div>
+    <nav>
+      <a class="active">Dashboard</a>
+      <a>Alerts <span class="badge" id="alert-badge">0</span></a>
+      <a>Logs</a>
+      <a>Threat Intelligence</a>
+      <a>Reports</a>
+      <a>Settings</a>
+      <a href="{{ url_for('views.logout') }}">Logout</a>
+    </nav>
+    <div class="sys-online">
+      <span class="dot"></span> System Online
+      <small>Last Updated: <span id="last-updated">-</span></small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title">
+        <h1>SOC Monitoring &amp; Threat Detection System</h1>
+        <p>Detect • Analyse • Respond</p>
+      </div>
+      <div class="top-right">
+        <span class="pill-green">✔ All Systems Operational</span>
+        <div class="user">{{ username or 'Karan Karunadas' }}<small>SOC Analyst</small></div>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi blue"><h3>Total Events</h3><p id="kpi-events">0</p></div>
+      <div class="kpi red"><h3>Security Alerts</h3><p id="kpi-alerts">0</p></div>
+      <div class="kpi orange"><h3>Threats Blocked</h3><p id="kpi-blocked">0</p></div>
+      <div class="kpi purple"><h3>Active Users</h3><p id="kpi-users">0</p></div>
+    </section>
+
+    <section class="middle">
+      <div class="panel map-panel">
+        <h3>Global Threat Map</h3>
+        <div id="map" class="map"></div>
+      </div>
+      <div class="panel donut-panel">
+        <h3>Threat Statistics</h3>
+        <canvas id="donut"></canvas>
+        <canvas id="weekly"></canvas>
+      </div>
+      <div class="panel alerts-panel">
+        <h3>Recent Alerts <a href="#">View All →</a></h3>
+        <ul id="recent-alerts"></ul>
+      </div>
+    </section>
+
+    <section class="bottom">
+      <div class="panel">
+        <h3>Top Attacking IPs</h3>
+        <ul id="top-ips"></ul>
+      </div>
+      <div class="panel">
+        <h3>Security Logs</h3>
+        <table id="logs-table">
+          <thead><tr><th>Time</th><th>Event</th><th>Source</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>System Health</h3>
+        <div class="gauges" id="gauges"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
