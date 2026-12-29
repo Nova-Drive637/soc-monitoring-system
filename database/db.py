@@ -4,6 +4,8 @@ from config import Config
 
 _pool = None
 
+import os
+
 def get_pool():
     global _pool
     if _pool is None:
@@ -20,6 +22,9 @@ def get_pool():
         if Config.DB_HOST != "localhost":
             kwargs["ssl_verify_cert"] = True
             kwargs["ssl_verify_identity"] = True
+            kwargs["ssl_ca"] = os.path.join(
+                os.path.dirname(__file__), "..", "ssl", "ca.pem"
+            )
         _pool = pooling.MySQLConnectionPool(**kwargs)
     return _pool
 
