@@ -7,7 +7,7 @@ _pool = None
 def get_pool():
     global _pool
     if _pool is None:
-        _pool = pooling.MySQLConnectionPool(
+        kwargs = dict(
             pool_name="soc_pool",
             pool_size=5,
             host=Config.DB_HOST,
@@ -17,6 +17,10 @@ def get_pool():
             database=Config.DB_NAME,
             autocommit=True,
         )
+        if Config.DB_HOST != "localhost":
+            kwargs["ssl_verify_cert"] = True
+            kwargs["ssl_verify_identity"] = True
+        _pool = pooling.MySQLConnectionPool(**kwargs)
     return _pool
 
 def query(sql, params=None, fetch=True):
