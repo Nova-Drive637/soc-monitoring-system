@@ -202,3 +202,14 @@ th { color: #7a8bb0; font-weight: 500; }
 }
 .btn-primary:hover { background: #1e4fd1; }
 .data-table th, .data-table td { padding: 9px 8px; }
+
+@media (max-width: 768px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  .sidebar nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sidebar nav a { margin-bottom: 0; padding: 8px 10px; font-size: 12px; }
+  .sys-online { margin-top: 10px; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .middle, .bottom { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
