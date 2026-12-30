@@ -4,6 +4,18 @@
 
 ---
 
+## 🔗 Live Demo
+
+**Live URL:** [https://soc-monitoring-system-dpc9.onrender.com](https://soc-monitoring-system-dpc9.onrender.com)
+
+**Login Credentials:**
+- **Admin:** `admin` / `admin123`
+- **Analyst:** `analyst` / `analyst123`
+
+> Hosted on Render free tier — the first load after inactivity may take 30–60 seconds to wake up. Refresh once if the dashboard initially shows zeros.
+
+---
+
 ## Main Objective
 
 Build a web-based security monitoring platform that:
@@ -24,8 +36,11 @@ Build a web-based security monitoring platform that:
 | Wazuh | Security monitoring (optional API adapter) |
 | HTML, CSS, JS | Dashboard frontend |
 | MySQL / MariaDB | Store alerts and records |
+| TiDB Cloud | Cloud MySQL-compatible database (production) |
 | Chart.js | Threat statistics charts |
 | Leaflet.js | Global threat map |
+| Gunicorn | Production WSGI server |
+| Render | Cloud hosting |
 
 ---
 
@@ -38,6 +53,7 @@ Build a web-based security monitoring platform that:
 5. **Threat detection and alerts** — rule-based detection engine
 6. **Security statistics dashboard** — KPIs, donut/line charts, world threat map
 7. **Incident investigation** — click any alert to view full details and raw log
+8. **Additional pages** — Alerts, Logs Explorer, Threat Intelligence, Reports (CSV export), Settings
 
 ---
 
