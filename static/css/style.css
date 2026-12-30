@@ -205,11 +205,45 @@ th { color: #7a8bb0; font-weight: 500; }
 
 @media (max-width: 768px) {
   .layout { flex-direction: column; }
-  .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 10px; }
-  .sidebar nav { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sidebar nav a { margin-bottom: 0; padding: 8px 10px; font-size: 12px; }
-  .sys-online { margin-top: 10px; }
-  .kpis { grid-template-columns: repeat(2, 1fr); }
-  .middle, .bottom { grid-template-columns: 1fr; }
-  .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  /* Sidebar becomes horizontal compact bar */
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    border-right: none;
+    border-bottom: 1px solid #16203a;
+  }
+  .logo { width: 100%; margin-bottom: 4px; }
+  .sidebar nav { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .sidebar nav a {
+    margin-bottom: 0;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .sys-online { display: none; }  /* hide footer on mobile to save space */
+
+  /* Topbar stacks */
+  .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .top-right { width: 100%; justify-content: space-between; }
+
+  /* KPIs 2 per row */
+  .kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  /* Panels stack 1 column */
+  .middle, .bottom { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Map smaller on phone */
+  .map { height: 220px; }
+
+  /* Tables scroll horizontally instead of overflowing */
+  .panel { overflow-x: auto; }
+  .data-table, #logs-table { min-width: 520px; }
+
+  /* Filter buttons wrap nicely */
+  .filter-row { gap: 6px; }
+  .filter-btn { padding: 6px 10px; font-size: 12px; }
+  .search-input, .select-input { min-width: 140px; font-size: 12px; }
 }
