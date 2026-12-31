@@ -37,7 +37,12 @@ def logout():
 def dashboard():
     if "user_id" not in session:
         return redirect(url_for("views.login"))
-    return render_template("dashboard.html", username=session.get("username"), active_page="dashboard")
+    return render_template(
+        "dashboard.html",
+        username=session.get("username"),
+        role=session.get("role"),
+        active_page="dashboard",
+    )
 
 @views_bp.route("/incident/<int:alert_id>")
 def incident(alert_id):

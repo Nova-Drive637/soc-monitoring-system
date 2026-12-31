@@ -60,6 +60,7 @@
       <p style="margin-top:6px;">Brute-force IPs are automatically blocked.</p>
     </div>
 
+    {% if role == 'admin' %}
     <div class="panel" style="margin-top:16px;">
       <h3>User Management</h3>
 
@@ -73,6 +74,7 @@
         </select>
         <button class="filter-btn active" onclick="addUser()">+ Add User</button>
       </div>
+      {% endif %}
 
       <table class="data-table" style="margin-top:14px;">
         <thead>
@@ -150,7 +152,9 @@ async function deleteUser(id, username) {
   await loadUsers();
 }
 
+{% if role == 'admin' %}
 document.addEventListener('DOMContentLoaded', loadUsers);
+{% endif %}
 </script>
 </body>
 </html>

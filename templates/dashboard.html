@@ -38,7 +38,9 @@
         <p>Detect • Analyse • Respond</p>
       </div>
       <div class="top-right">
-        <button id="simulate-btn" class="btn-primary" onclick="simulateAttack()">⚡ Simulate Attack</button>
+        {% if role == 'admin' %}
+<button id="simulate-btn" class="btn-primary" onclick="simulateAttack()">⚡ Simulate Attack</button>
+{% endif %}
         <span class="pill-green">✔ All Systems Operational</span>
         <div class="user">{{ username or 'Karan Karunadas' }}<small>SOC Analyst</small></div>
       </div>

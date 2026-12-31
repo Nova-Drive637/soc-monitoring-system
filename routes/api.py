@@ -5,6 +5,9 @@ from datetime import datetime
 from werkzeug.security import generate_password_hash
 from services.detection import ingest_event
 
+def _is_admin():
+    return session.get("role") == "admin"
+
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 
 @api_bp.route("/kpis")
@@ -99,6 +102,8 @@ SIM_EVENTS = [
 def simulate():
     if "user_id" not in session:
         return jsonify({"error": "login required"}), 401
+    if not _is_admin():
+        return jsonify({"error": "admin only"}), 403
 
     created = 0
     new_alerts = 0
@@ -159,6 +164,8 @@ def simulate():
 def list_users():
     if "user_id" not in session:
         return jsonify({"error": "login required"}), 401
+    if not _is_admin():
+        return jsonify({"error": "admin only"}), 403
     rows = query("SELECT id, username, full_name, role, created_at FROM users ORDER BY id")
     return jsonify(rows)
 
@@ -166,6 +173,8 @@ def list_users():
 def add_user():
     if "user_id" not in session:
         return jsonify({"error": "login required"}), 401
+    if not _is_admin():
+        return jsonify({"error": "admin only"}), 403
     data = request.get_json() or {}
     username = (data.get("username") or "").strip()
     password = data.get("password") or ""
@@ -191,6 +200,8 @@ def add_user():
 def delete_user(user_id):
     if "user_id" not in session:
         return jsonify({"error": "login required"}), 401
+    if not _is_admin():
+        return jsonify({"error": "admin only"}), 403
     if int(session["user_id"]) == int(user_id):
         return jsonify({"error": "cannot delete the currently logged-in user"}), 400
 
