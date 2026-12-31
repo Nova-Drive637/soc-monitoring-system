@@ -172,6 +172,8 @@ function refreshTimestamp() {
   document.getElementById('last-updated').textContent = new Date().toLocaleString();
 }
 
+let _autoRefreshStarted = false;
+
 async function init() {
   await loadKPIs();
   await loadRecentAlerts();
@@ -182,17 +184,40 @@ async function init() {
   await loadMap();
   refreshTimestamp();
 
-  // Auto-refresh every 15 seconds
-  setInterval(async () => {
-    await loadKPIs();
-    await loadRecentAlerts();
-    await loadTopIPs();
-    await loadLogs();
-    await loadHealth();
-    await loadCharts();
-    await loadMap();
-    refreshTimestamp();
-  }, 15000);
+  if (!_autoRefreshStarted) {
+    _autoRefreshStarted = true;
+    setInterval(async () => {
+      await loadKPIs();
+      await loadRecentAlerts();
+      await loadTopIPs();
+      await loadLogs();
+      await loadHealth();
+      await loadCharts();
+      await loadMap();
+      refreshTimestamp();
+    }, 15000);
+  }
+}
+
+async function simulateAttack() {
+  const btn = document.getElementById('simulate-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Simulating...';
+  }
+  try {
+    const r = await fetch('/api/simulate', { method: 'POST' });
+    const d = await r.json();
+    alert(`Simulated ${d.created} events (${d.alerts} new alerts) from ${d.attacker_ip}`);
+    await init();
+  } catch (e) {
+    alert('Simulation failed: ' + e.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '⚡ Simulate Attack';
+    }
+  }
 }
 
 document.addEventListener('DOMContentLoaded', init);
