@@ -48,7 +48,7 @@
         <h3>System Info</h3>
         <p style="margin-top:10px;"><strong>Application:</strong> SOC Monitoring &amp; Threat Detection System</p>
         <p style="margin-top:6px;"><strong>Backend:</strong> Flask (Python)</p>
-        <p style="margin-top:6px;"><strong>Database:</strong> MySQL / MariaDB</p>
+        <p style="margin-top:6px;"><strong>Database:</strong> MySQL / MariaDB / TiDB</p>
         <p style="margin-top:6px;"><strong>Version:</strong> 1.0 — Project 4</p>
       </div>
     </section>
@@ -59,7 +59,98 @@
       <p style="margin-top:6px;">Failed Login Window: <strong>60 minutes</strong></p>
       <p style="margin-top:6px;">Brute-force IPs are automatically blocked.</p>
     </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <h3>User Management</h3>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+        <input id="new-username" class="search-input" placeholder="Username">
+        <input id="new-fullname" class="search-input" placeholder="Full name">
+        <input id="new-password" class="search-input" type="password" placeholder="Password">
+        <select id="new-role" class="select-input">
+          <option value="analyst">Analyst</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button class="filter-btn active" onclick="addUser()">+ Add User</button>
+      </div>
+
+      <table class="data-table" style="margin-top:14px;">
+        <thead>
+          <tr><th>ID</th><th>Username</th><th>Full Name</th><th>Role</th><th>Created</th><th>Action</th></tr>
+        </thead>
+        <tbody id="users-tbody">
+          <tr><td colspan="6" style="color:#7a8bb0;">Loading...</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:10px;font-size:12px;color:#7a8bb0;">
+        Note: You cannot delete the account you are currently logged in with.
+      </p>
+    </div>
   </main>
 </div>
+
+<script>
+async function loadUsers() {
+  const r = await fetch('/api/users');
+  const users = await r.json();
+  const tbody = document.getElementById('users-tbody');
+  tbody.innerHTML = '';
+  users.forEach(u => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${u.id}</td>
+      <td><strong>${u.username}</strong></td>
+      <td>${u.full_name || '-'}</td>
+      <td>${u.role}</td>
+      <td>${u.created_at}</td>
+      <td>
+        <button class="btn-sm" style="background:none;border:none;cursor:pointer"
+          onclick="deleteUser(${u.id}, '${u.username}')">🗑 Delete</button>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+async function addUser() {
+  const username = document.getElementById('new-username').value.trim();
+  const full_name = document.getElementById('new-fullname').value.trim();
+  const password = document.getElementById('new-password').value;
+  const role = document.getElementById('new-role').value;
+
+  if (!username || !password) {
+    alert('Username and password are required');
+    return;
+  }
+
+  const r = await fetch('/api/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, full_name, password, role })
+  });
+  const d = await r.json();
+  if (!r.ok) {
+    alert(d.error || 'Failed to add user');
+    return;
+  }
+  document.getElementById('new-username').value = '';
+  document.getElementById('new-fullname').value = '';
+  document.getElementById('new-password').value = '';
+  await loadUsers();
+}
+
+async function deleteUser(id, username) {
+  if (!confirm(`Delete user "${username}"?`)) return;
+  const r = await fetch(`/api/users/${id}`, { method: 'DELETE' });
+  const d = await r.json();
+  if (!r.ok) {
+    alert(d.error || 'Failed to delete user');
+    return;
+  }
+  await loadUsers();
+}
+
+document.addEventListener('DOMContentLoaded', loadUsers);
+</script>
 </body>
 </html>
