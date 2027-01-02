@@ -203,6 +203,13 @@ def delete_user(user_id):
     if int(session["user_id"]) == int(user_id):
         return jsonify({"error": "cannot delete the currently logged-in user"}), 400
 
+    # Guard: prevent deleting the last remaining admin account
+    role_rows = query("SELECT role FROM users WHERE id=%s", (user_id,))
+    if role_rows and role_rows[0]["role"] == "admin":
+        admin_count = query("SELECT COUNT(*) AS c FROM users WHERE role='admin'")[0]["c"]
+        if admin_count <= 1:
+            return jsonify({"error": "cannot delete the last admin account"}), 400
+
     rows = query("SELECT id FROM users WHERE id=%s", (user_id,))
     if not rows:
         return jsonify({"error": "user not found"}), 404
