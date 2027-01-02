@@ -32,7 +32,7 @@
         <p>Account and SOC configuration</p>
       </div>
       <div class="top-right">
-        <div class="user">{{ username }}<small>SOC Analyst</small></div>
+        <div class="user">{{ username }}<small>{{ 'SOC Admin' if role == 'admin' else 'SOC Analyst' }}</small></div>
       </div>
     </header>
 
