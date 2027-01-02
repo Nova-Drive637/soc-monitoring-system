@@ -5,10 +5,10 @@ from datetime import datetime
 from werkzeug.security import generate_password_hash
 from services.detection import ingest_event
 
+api_bp = Blueprint("api", __name__, url_prefix="/api")
+
 def _is_admin():
     return session.get("role") == "admin"
-
-api_bp = Blueprint("api", __name__, url_prefix="/api")
 
 @api_bp.route("/kpis")
 def kpis():
@@ -76,7 +76,7 @@ def map_points():
     return jsonify(rows)
 
 
-# ---------------- SIMULATE ATTACK ----------------
+# ---------------- SIMULATE ATTACK (ADMIN ONLY) ----------------
 
 SIM_IPS = [
     ("185.220.101.45", "Russia", 55.7558, 37.6173),
@@ -109,7 +109,6 @@ def simulate():
     new_alerts = 0
     now = datetime.now()
 
-    # 1) Brute-force burst from one random IP (triggers alert + block)
     ip, country, lat, lng = random.choice(SIM_IPS[:7])
     for _ in range(6):
         _, aid = ingest_event({
@@ -132,7 +131,6 @@ def simulate():
         fetch=False,
     )
 
-    # 2) Mixed random events (may create critical/medium alerts + new IPs)
     for _ in range(6):
         etype, sev = random.choice(SIM_EVENTS)
         sip, scountry, slat, slng = random.choice(SIM_IPS)
@@ -158,7 +156,7 @@ def simulate():
     return jsonify({"created": created, "alerts": new_alerts, "attacker_ip": ip})
 
 
-# ---------------- USER MANAGEMENT ----------------
+# ---------------- USER MANAGEMENT (ADMIN ONLY) ----------------
 
 @api_bp.route("/users", methods=["GET"])
 def list_users():

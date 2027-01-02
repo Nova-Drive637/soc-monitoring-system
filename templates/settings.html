@@ -74,7 +74,6 @@
         </select>
         <button class="filter-btn active" onclick="addUser()">+ Add User</button>
       </div>
-      {% endif %}
 
       <table class="data-table" style="margin-top:14px;">
         <thead>
@@ -89,9 +88,11 @@
         Note: You cannot delete the account you are currently logged in with.
       </p>
     </div>
+    {% endif %}
   </main>
 </div>
 
+{% if role == 'admin' %}
 <script>
 async function loadUsers() {
   const r = await fetch('/api/users');
@@ -152,9 +153,8 @@ async function deleteUser(id, username) {
   await loadUsers();
 }
 
-{% if role == 'admin' %}
 document.addEventListener('DOMContentLoaded', loadUsers);
-{% endif %}
 </script>
+{% endif %}
 </body>
 </html>
